@@ -1,5 +1,7 @@
 # featuretoggle-sdk-react
 
+> **Deprecated.** This package has been renamed to [`@feature-toggle-dev/sdk-react`](https://www.npmjs.com/package/@feature-toggle-dev/sdk-react). Install that instead, together with [`@feature-toggle-dev/sdk-typescript`](https://www.npmjs.com/package/@feature-toggle-dev/sdk-typescript): the API is unchanged, so switching is a rename in `package.json` and your imports. This name gets no further releases.
+
 React adapter for [featuretoggle-sdk-typescript](https://www.npmjs.com/package/featuretoggle-sdk-typescript) — `FeatureToggleProvider`, `useFeature`, and `useFeatureToggle`.
 
 [![Publish to npm](https://github.com/feature-toggle/sdk-react/actions/workflows/publish.yml/badge.svg)](https://github.com/feature-toggle/sdk-react/actions/workflows/publish.yml)
