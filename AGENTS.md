@@ -1,6 +1,6 @@
-# AGENTS.md — featuretoggle-sdk-react
+# AGENTS.md — @feature-toggle-dev/sdk-react
 
-The React adapter for `featuretoggle-sdk-typescript`. This repo is **public**, so only reference things in it or public URLs (`https://featuretoggle.com/docs/*`, the `sdk-typescript` GitHub repo).
+The React adapter for `@feature-toggle-dev/sdk-typescript`. This repo is **public**, so only reference things in it or public URLs (`https://featuretoggle.com/docs/*`, the `sdk-typescript` GitHub repo).
 
 ## Layout
 
@@ -15,7 +15,7 @@ The React adapter for `featuretoggle-sdk-typescript`. This repo is **public**, s
   - It owns a client (from `apiKey`): forwards `stream`, `pollInterval`, `initialFeatures` and `initialEtag`, and closes the client on unmount.
   - It receives a BYO `client`: the caller owns its lifecycle.
 - **`autoInit` defaults to true.** When seeded, the provider starts with `loading: false`.
-- **Peer dependencies only:** `react >=18` and `featuretoggle-sdk-typescript`. Never re-export the core SDK.
+- **Peer dependencies only:** `react >=18` and `@feature-toggle-dev/sdk-typescript`. Never re-export the core SDK.
 - **Update `README.md` and `INTEGRATION.md` (Cookbook) together with any behaviour change.**
 
 ## Verify and release

@@ -1,7 +1,7 @@
 import {
   type FeatureResponse,
   FeatureToggle,
-} from "featuretoggle-sdk-typescript";
+} from "@feature-toggle-dev/sdk-typescript";
 import {
   useCallback,
   useContext,

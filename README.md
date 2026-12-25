@@ -1,27 +1,29 @@
-# featuretoggle-sdk-react
+# @feature-toggle-dev/sdk-react
 
-React adapter for [featuretoggle-sdk-typescript](https://www.npmjs.com/package/featuretoggle-sdk-typescript) — `FeatureToggleProvider`, `useFeature`, and `useFeatureToggle`.
+React adapter for [@feature-toggle-dev/sdk-typescript](https://www.npmjs.com/package/@feature-toggle-dev/sdk-typescript) — `FeatureToggleProvider`, `useFeature`, and `useFeatureToggle`.
 
 [![Publish to npm](https://github.com/feature-toggle/sdk-react/actions/workflows/publish.yml/badge.svg)](https://github.com/feature-toggle/sdk-react/actions/workflows/publish.yml)
 
 ## Install
 
 ```bash
-npm install featuretoggle-sdk-react featuretoggle-sdk-typescript react
+npm install @feature-toggle-dev/sdk-react @feature-toggle-dev/sdk-typescript react
 # or
-pnpm add featuretoggle-sdk-react featuretoggle-sdk-typescript react
+pnpm add @feature-toggle-dev/sdk-react @feature-toggle-dev/sdk-typescript react
 # or
-yarn add featuretoggle-sdk-react featuretoggle-sdk-typescript react
+yarn add @feature-toggle-dev/sdk-react @feature-toggle-dev/sdk-typescript react
 # or
-bun add featuretoggle-sdk-react featuretoggle-sdk-typescript react
+bun add @feature-toggle-dev/sdk-react @feature-toggle-dev/sdk-typescript react
 ```
 
-Peers: `react` (≥18), `featuretoggle-sdk-typescript` (^1.1.0).
+Previously published as `featuretoggle-sdk-react`, which gets no new releases. The API is unchanged, so switching is a rename in `package.json` and your imports.
+
+Peers: `react` (≥18), `@feature-toggle-dev/sdk-typescript` (^1.2.3).
 
 ## Quick start
 
 ```tsx
-import { FeatureToggleProvider, useFeature } from "featuretoggle-sdk-react";
+import { FeatureToggleProvider, useFeature } from "@feature-toggle-dev/sdk-react";
 
 function App() {
   return (
@@ -60,6 +62,6 @@ Server loader patterns: [TypeScript cookbook](https://github.com/feature-toggle/
 - `useFeature(key)` — `{ enabled, value, loading, error }`
 - `useFeatureToggle()` — `{ init, refresh, getFeatures, loading, error }`
 
-`stream` and `pollInterval` forward to the owned Core client (same semantics as `featuretoggle-sdk-typescript`). Use BYO `client` for custom `fetch` / visibility.
+`stream` and `pollInterval` forward to the owned Core client (same semantics as `@feature-toggle-dev/sdk-typescript`). Use BYO `client` for custom `fetch` / visibility.
 
-Import `FeatureResponse` from `featuretoggle-sdk-typescript` — not re-exported from this package.
+Import `FeatureResponse` from `@feature-toggle-dev/sdk-typescript` — not re-exported from this package.

@@ -1,7 +1,7 @@
 import "./preload.js";
 import { afterEach, describe, expect, mock, test } from "bun:test";
+import { FeatureToggle } from "@feature-toggle-dev/sdk-typescript";
 import { render, waitFor } from "@testing-library/react";
-import { FeatureToggle } from "featuretoggle-sdk-typescript";
 import { StrictMode } from "react";
 
 import {

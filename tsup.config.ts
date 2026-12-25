@@ -6,5 +6,9 @@ export default defineConfig({
   dts: true,
   clean: true,
   sourcemap: false,
-  external: ["react", "react/jsx-runtime", "featuretoggle-sdk-typescript"],
+  external: [
+    "react",
+    "react/jsx-runtime",
+    "@feature-toggle-dev/sdk-typescript",
+  ],
 });

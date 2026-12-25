@@ -1,4 +1,4 @@
-import type { FeatureResponse } from "featuretoggle-sdk-typescript";
+import type { FeatureResponse } from "@feature-toggle-dev/sdk-typescript";
 
 export function feature(
   overrides: Partial<FeatureResponse> & Pick<FeatureResponse, "key">,
