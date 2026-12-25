@@ -1,6 +1,6 @@
 # React cookbook
 
-Recipes for apps using `featuretoggle-sdk-react`. Full-stack setups also use [`featuretoggle-sdk-typescript`](https://www.npmjs.com/package/featuretoggle-sdk-typescript) (browser client) and [`featuretoggle-sdk-typescript/server`](https://www.npmjs.com/package/featuretoggle-sdk-typescript) (Node loaders, API routes, SSR).
+Recipes for apps using `@feature-toggle-dev/sdk-react`. Full-stack setups also use [`@feature-toggle-dev/sdk-typescript`](https://www.npmjs.com/package/@feature-toggle-dev/sdk-typescript) (browser client) and [`@feature-toggle-dev/sdk-typescript/server`](https://www.npmjs.com/package/@feature-toggle-dev/sdk-typescript) (Node loaders, API routes, SSR).
 
 Install and API surface: [README](./README.md). Platform rules (keys, authz, sanitization): [Security](https://featuretoggle.com/docs/security). Transport and refresh cost: [Caching and syncs](https://featuretoggle.com/docs/caching). Server loaders and middleware: [TypeScript cookbook — Server patterns](https://github.com/feature-toggle/sdk-typescript/blob/main/INTEGRATION.md#server-patterns-node).
 
@@ -8,22 +8,22 @@ Install and API surface: [README](./README.md). Platform rules (keys, authz, san
 
 | Your runtime | Package |
 |--------------|---------|
-| React UI (browser) | `featuretoggle-sdk-react` + `featuretoggle-sdk-typescript` |
-| Route loader / API route / middleware | `featuretoggle-sdk-typescript/server` |
+| React UI (browser) | `@feature-toggle-dev/sdk-react` + `@feature-toggle-dev/sdk-typescript` |
+| Route loader / API route / middleware | `@feature-toggle-dev/sdk-typescript/server` |
 | SSR + hydrated React | Server entry in loader **and** React adapter in client tree |
 
 ---
 
 ## React patterns
 
-`featuretoggle-sdk-react` peers: `react`, `featuretoggle-sdk-typescript` only.
+`@feature-toggle-dev/sdk-react` peers: `react`, `@feature-toggle-dev/sdk-typescript` only.
 
 ### Client-only SPA (simplest)
 
 Use a non-production key in the browser ([Security](https://featuretoggle.com/docs/security)).
 
 ```tsx
-import { FeatureToggleProvider, useFeature } from "featuretoggle-sdk-react";
+import { FeatureToggleProvider, useFeature } from "@feature-toggle-dev/sdk-react";
 
 function App() {
   return (
@@ -57,8 +57,8 @@ Same semantics as `new FeatureToggle({ stream: "off", pollInterval: 5 })`. Use *
 Pass a pre-constructed `FeatureToggle` (tests, shared instance, custom `fetch` mock). Provider `stream` / `pollInterval` are ignored when `client` is set.
 
 ```tsx
-import { FeatureToggle } from "featuretoggle-sdk-typescript";
-import { FeatureToggleProvider } from "featuretoggle-sdk-react";
+import { FeatureToggle } from "@feature-toggle-dev/sdk-typescript";
+import { FeatureToggleProvider } from "@feature-toggle-dev/sdk-react";
 
 const ft = new FeatureToggle({ apiKey, fetch: mockFetch });
 await ft.init();
@@ -76,7 +76,7 @@ Fetch on the server with `FeatureToggleServer`, then pass bulk features into the
 
 ```tsx
 // loader (server)
-import { FeatureToggleServer } from "featuretoggle-sdk-typescript/server";
+import { FeatureToggleServer } from "@feature-toggle-dev/sdk-typescript/server";
 
 const ft = new FeatureToggleServer({ apiKey: process.env.FT_API_KEY! });
 await ft.init();
@@ -110,7 +110,7 @@ No provider seed required — good for one-off SSR markup.
 ### Companion hook (bulk / refresh)
 
 ```tsx
-import { useFeatureToggle } from "featuretoggle-sdk-react";
+import { useFeatureToggle } from "@feature-toggle-dev/sdk-react";
 
 function FeatureList() {
   const { refresh, getFeatures, loading, error } = useFeatureToggle();
@@ -150,8 +150,8 @@ Full-stack apps combine **server core** and **this React adapter** — there is 
 
 | Step | Package | Role |
 |------|---------|------|
-| Loader / middleware | `featuretoggle-sdk-typescript/server` | Redirects, SSR branches, seed data |
-| Client layout | `featuretoggle-sdk-react` | Hooks, live updates |
+| Loader / middleware | `@feature-toggle-dev/sdk-typescript/server` | Redirects, SSR branches, seed data |
+| Client layout | `@feature-toggle-dev/sdk-react` | Hooks, live updates |
 | Optional seed | `initialFeatures` on provider | Match SSR without loading flash |
 
 ```
